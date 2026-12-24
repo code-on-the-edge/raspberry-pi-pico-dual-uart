@@ -27,26 +27,43 @@ git clone https://github.com/code-on-the-edge/raspberry-pi-pico-dual-uart.git
 cd raspberry-pi-pico-dual-uart
 ```
 
-Choose the commands for your board. Separate build directories keep CMake’s cached board settings independent.
+Choose board in CMakeLists.txt. Separate build directories keep CMake’s cached board settings independent.
 
 **Pico 2 (RP2350, default)**
 
+CMakeLists.txt
 ```sh
-cmake -S . -B build-pico2 -DPICO_BOARD=pico2
-cmake --build build-pico2 --parallel
+# Select target board
+# Options:
+#   pico   -> RP2040 (original Pico)
+#   pico2  -> RP2350 (Pico 2)
+# NOTE: Must be set BEFORE pico_sdk_import.cmake
+set(PICO_BOARD pico2 CACHE STRING "Board type")
 ```
 
 **Original Pico (RP2040)**
 
+CMakeLists.txt
 ```sh
-cmake -S . -B build-pico -DPICO_BOARD=pico
-cmake --build build-pico --parallel
+# Select target board
+# Options:
+#   pico   -> RP2040 (original Pico)
+#   pico2  -> RP2350 (Pico 2)
+# NOTE: Must be set BEFORE pico_sdk_import.cmake
+set(PICO_BOARD pico CACHE STRING "Board type")
 ```
+## Build
 
+```sh
+cd raspberry-pi-pico-dual-uart
+mkdir build
+cmake ..
+make
+```
 ## Flash and verify
 
 1. Hold **BOOTSEL** while connecting the Pico to your computer over USB. Release it when the drive appears.
-2. Copy `build-pico2/blink.uf2` or `build-pico/blink.uf2` to the drive. The filename comes from the `blink` target in [CMakeLists.txt](CMakeLists.txt).
+2. Copy `build-pico2/main.uf2` or `build-pico/main.uf2` to the drive. The filename comes from the `main` target in [CMakeLists.txt](CMakeLists.txt).
 3. Once the board restarts, open its USB serial port in a serial monitor. Select 115200 baud if prompted. On macOS look for `/dev/cu.usbmodem*`, or on Linux look for `/dev/ttyACM*`.
 
 With both jumpers connected, the first cycle should look like this.
